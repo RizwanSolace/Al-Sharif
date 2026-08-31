@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Saeed Al Sharif Honey Store"
+description = "A premium e-commerce storefront prototype for Saeed Al Sharif artisanal Yemeni and Gulf-style honey, featuring product browsing, product details, cart, checkout, and brand storytelling."
+version = "1.0.0"
+id = "artifacts/saeed-honey-store"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 18192
+
+[services.development]
+run = "pnpm --filter @workspace/saeed-honey-store run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/saeed-honey-store", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/saeed-honey-store/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "18192"
+BASE_PATH = "/"
